@@ -436,11 +436,19 @@
       </section>
       <section class="scene" aria-labelledby="wish-title">
         <div class="illustration reveal">
-          <svg class="scene-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus resting in a straw-filled manger beneath a simple stable roof">
+          <svg class="scene-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus resting in a straw-filled manger, with Secret Santa Will's ninja eyes peeking above the stable roof">
+            <defs>
+              <clipPath id="stable-ninja-cover"><path d="M200 40h60v87l-60-44Z"/></clipPath>
+            </defs>
             <g class="pop">
               <ellipse cx="180" cy="299" rx="102" ry="9" fill="var(--cp-highlight)"/>
               <circle cx="180" cy="193" r="67" fill="var(--cp-warning)" opacity=".1"/>
               <path d="M83 146v141m194-141v141" stroke="var(--cp-text-soft)" stroke-width="12" stroke-linecap="round"/>
+              <g class="stable-ninja" clip-path="url(#stable-ninja-cover)">
+                <circle cx="228" cy="90" r="16" fill="#171717"/>
+                <rect x="216" y="84" width="24" height="9" rx="3" fill="#edc6a5"/>
+                <g fill="#171717"><circle cx="223" cy="88" r="1.8"/><circle cx="234" cy="88" r="1.8"/></g>
+              </g>
               <path d="m61 155 119-86 119 86" fill="none" stroke="var(--cp-text-soft)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M107 216q73-27 146 0" fill="none" stroke="var(--cp-warning)" stroke-width="9" stroke-linecap="round"/>
               <path d="m120 215-9-16m24 13-3-18m17 16 6-16m63 17 10-18m1 22 17-11" stroke="var(--cp-warning)" stroke-width="3" stroke-linecap="round"/>
