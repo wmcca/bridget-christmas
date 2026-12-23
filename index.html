@@ -3,17 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="">
+  <meta name="theme-color" content="#f7f4ef">
   <meta name="description" content="A snowy Christmas adventure made just for Bridget, with a special gift waiting at the end.">
   <title>Merry Christmas, Bridget!</title>
-  <script>
-    (() => {
-      const param = new URLSearchParams(window.location.search).get("scoutTheme");
-      const theme =
-        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
   <style>
     :root {
       color-scheme: light;
@@ -41,32 +33,6 @@
       --cp-sheen: rgba(255, 255, 255, 0.55);
       --cp-highlight: rgba(187, 32, 37, 0.12);
     }
-    html[data-theme="dark"] {
-      color-scheme: dark;
-      --cp-bg: #3d3b3a;
-      --cp-bg-elevated: #343231;
-      --cp-surface: #292929;
-      --cp-surface-soft: #2e2e2e;
-      --cp-border: #474747;
-      --cp-border-strong: #5f5f5f;
-      --cp-text: #dedede;
-      --cp-text-muted: #919191;
-      --cp-text-soft: #b0b0b0;
-      --cp-accent: #ff6b61;
-      --cp-accent-hover: #ff857c;
-      --cp-accent-soft: rgba(255, 107, 97, 0.14);
-      --cp-accent-fg: #1a1a1a;
-      --cp-success: #4ade80;
-      --cp-danger: #f87171;
-      --cp-warning: #fbbf24;
-      --cp-link: #4da6ff;
-      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-      --cp-overlay: rgba(41, 41, 41, 0.88);
-      --cp-panel: rgba(41, 41, 41, 0.72);
-      --cp-panel-strong: rgba(41, 41, 41, 0.96);
-      --cp-sheen: rgba(255, 255, 255, 0.04);
-      --cp-highlight: rgba(255, 107, 97, 0.12);
-    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 40px; }
     body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
@@ -83,21 +49,33 @@
     @keyframes snowfall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(200deg); } }
     main { overflow: clip; }
     .hero { min-height: clamp(680px, 65vw, 820px); padding: 64px 24px clamp(240px, 27vw, 340px); margin: auto; text-align: center; position: relative; isolation: isolate; background: color-mix(in srgb, var(--cp-success) 22%, var(--cp-text) 78%); color: var(--cp-surface); }
-    html[data-theme="dark"] .hero { background: color-mix(in srgb, var(--cp-success) 15%, var(--cp-surface) 85%); color: var(--cp-text); }
     .hero-copy { position: relative; z-index: 2; }
     .santa-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .santa-sleigh { position: absolute; top: 56%; left: -190px; width: 90px; height: 45px; overflow: visible; animation: santa-fly 24s linear infinite; animation-delay: -6s; }
     .secret-turn .santa-sleigh { visibility: hidden; }
     .secret-ninja { visibility: hidden; animation: ninja-sneak 24s linear infinite; animation-delay: -6s; }
+    .ninja-body { transform-origin: 0 15px; animation: ninja-flip 24s linear infinite; animation-delay: -6s; }
     .secret-turn .secret-ninja { visibility: visible; }
     @keyframes ninja-sneak {
       0% { transform: translate(-180px, 284px); }
       15%, 21% { transform: translate(145px, 284px); }
-      32%, 38% { transform: translate(460px, 284px); }
-      49%, 57% { transform: translate(715px, 284px); }
-      68%, 74% { transform: translate(973px, 284px); }
-      84%, 90% { transform: translate(1130px, 284px); }
+      32%, 36% { transform: translate(460px, 284px); }
+      39%, 45% { transform: translate(522px, 284px); }
+      55%, 61% { transform: translate(715px, 284px); }
+      72%, 77% { transform: translate(973px, 284px); }
+      87%, 91% { transform: translate(1130px, 284px); }
       100% { transform: translate(1620px, 284px); }
+    }
+    @keyframes ninja-flip {
+      0%, 27% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-42px) rotate(180deg); }
+      32%, 38% { transform: translateY(0) rotate(360deg); }
+      39%, 45% { transform: translateY(12px) rotate(360deg) scale(.65); }
+      46% { transform: translateY(0) rotate(360deg); }
+      48% { transform: translateY(-48px) rotate(540deg); }
+      54%, 61% { transform: translateY(0) rotate(720deg); }
+      68% { transform: translateY(-42px) rotate(900deg); }
+      71%, 100% { transform: translateY(0) rotate(1080deg); }
     }
     @keyframes santa-fly {
       0% { transform: translate(0, 16px) rotate(-4deg); }
@@ -314,15 +292,17 @@
           <path d="M0 241Q230 168 470 238T940 233 1440 212V390H0Z" fill="var(--cp-bg-elevated)"/>
           <g class="secret-ninja" aria-hidden="true">
             <text y="-26" text-anchor="middle" fill="var(--cp-text)" font-size="24" font-weight="600">Secret Santa Will</text>
-            <g fill="#171717" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m-9 13-9 11-10-4m36-7 12 9 10-7m-31 16-14 13h-10m29-13 12 13h10" fill="none" stroke-width="8"/>
-              <path d="M-9 12Q0 7 9 12l4 20h-26Z" stroke-width="2"/>
-              <circle r="14" stroke-width="2"/>
-              <path d="m-12-3-18-6 7 11 12 3" stroke-width="2"/>
+            <g class="ninja-body">
+              <g fill="#171717" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m-9 13-9 11-10-4m36-7 12 9 10-7m-31 16-14 13h-10m29-13 12 13h10" fill="none" stroke-width="8"/>
+                <path d="M-9 12Q0 7 9 12l4 20h-26Z" stroke-width="2"/>
+                <circle r="14" stroke-width="2"/>
+                <path d="m-12-3-18-6 7 11 12 3" stroke-width="2"/>
+              </g>
+              <rect x="-10" y="-5" width="21" height="8" rx="3" fill="#edc6a5"/>
+              <g fill="#171717"><circle cx="-4" cy="-1" r="1.5"/><circle cx="5" cy="-1" r="1.5"/></g>
+              <path d="M-11 24h23" stroke="#555" stroke-width="4"/>
             </g>
-            <rect x="-10" y="-5" width="21" height="8" rx="3" fill="#edc6a5"/>
-            <g fill="#171717"><circle cx="-4" cy="-1" r="1.5"/><circle cx="5" cy="-1" r="1.5"/></g>
-            <path d="M-11 24h23" stroke="#555" stroke-width="4"/>
           </g>
           <use href="#cottage" x="48" y="124" width="195" height="207"/>
           <use href="#cottage" x="240" y="163" width="135" height="144"/>
