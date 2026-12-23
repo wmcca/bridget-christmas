@@ -49,7 +49,7 @@
     @keyframes snowfall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(200deg); } }
     main { overflow: clip; }
     .hero { min-height: clamp(680px, 65vw, 820px); padding: 64px 24px clamp(240px, 27vw, 340px); margin: auto; text-align: center; position: relative; isolation: isolate; background: color-mix(in srgb, var(--cp-success) 22%, var(--cp-text) 78%); color: var(--cp-surface); }
-    .hero-copy { position: relative; z-index: 2; }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 48px; }
     .santa-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .santa-sleigh { position: absolute; top: 56%; left: -190px; width: 90px; height: 45px; overflow: visible; animation: santa-fly 12s linear infinite; animation-delay: -3s; }
     .secret-turn .santa-sleigh { visibility: hidden; }
@@ -84,10 +84,9 @@
       75% { transform: translate(calc(75vw + 270px), -18px) rotate(-3deg); }
       100% { transform: translate(calc(100vw + 360px), 16px) rotate(2deg); }
     }
-    h1 { font-size: clamp(58px, 7.8vw, 102px); font-weight: 800; letter-spacing: -.07em; line-height: 1.02; margin: 24px 0; }
+    h1 { max-width: 1100px; font-size: clamp(58px, 7.8vw, 102px); font-weight: 800; letter-spacing: -.07em; line-height: 1.02; margin: 24px auto; text-wrap: balance; overflow-wrap: anywhere; }
     h1 em, h2 em { font-style: normal; color: var(--cp-accent); }
     .hero h1 em { color: var(--cp-bg); }
-    .intro { font-size: 16px; line-height: 1.8; max-width: 510px; margin: 0 auto; opacity: .9; }
     .sister-note { display: block; position: relative; top: 4px; font-size: 10px; line-height: 1.8; opacity: .7; margin: 4px auto 0; max-width: 430px; }
     .journey-link { display: inline-flex; gap: 20px; align-items: center; margin-top: 28px; padding: 12px 20px; border: 1px solid currentColor; border-radius: 10px; text-decoration: none; font-size: 12px; font-weight: 600; }
     .journey-link span { display: grid; place-items: center; width: 20px; height: 20px; transition: transform .2s; }
@@ -216,8 +215,7 @@
     @media (min-width: 1500px) { .hero { min-height: 900px; padding-top: 80px; } }
     @media (max-width: 700px) {
       .hero { min-height: 720px; padding: 60px 20px 260px; }
-      h1 { font-size: clamp(46px, 11vw, 76px); margin: 24px 0; }
-      .intro { font-size: 14px; max-width: 290px; }
+      h1 { font-size: clamp(46px, 11vw, 76px); }
       .journey-link { margin-top: 20px; }
       .village { width: 900px; max-width: none; position: relative; left: 50%; transform: translateX(-50%); height: 275px; }
       .orbit-star.one { right: 7%; top: 35px; width: 16px; }
@@ -302,8 +300,7 @@
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Merry Christmas,<br><em>Bridget!</em></h1>
-        <p class="intro">for my favorite sister-who-is-named-Bridget</p>
+        <h1 id="hero-title">Merry Christmas to my favorite <em>sister-who-is-named-Bridget</em></h1>
         <sub class="sister-note">I also have a favorite sister-who-is-named-Meghan</sub>
         <a class="journey-link" href="#chapter-one">Scroll down <span aria-hidden="true">&darr;</span></a>
       </div>
