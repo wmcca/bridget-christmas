@@ -87,6 +87,18 @@
     .hero-copy { position: relative; z-index: 2; }
     .santa-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .santa-sleigh { position: absolute; top: 56%; left: -190px; width: 90px; height: 45px; overflow: visible; animation: santa-fly 24s linear infinite; animation-delay: -6s; }
+    .secret-turn .santa-sleigh { visibility: hidden; }
+    .secret-ninja { visibility: hidden; animation: ninja-sneak 24s linear infinite; animation-delay: -6s; }
+    .secret-turn .secret-ninja { visibility: visible; }
+    @keyframes ninja-sneak {
+      0% { transform: translate(-180px, 284px); }
+      15%, 21% { transform: translate(145px, 284px); }
+      32%, 38% { transform: translate(460px, 284px); }
+      49%, 57% { transform: translate(715px, 284px); }
+      68%, 74% { transform: translate(973px, 284px); }
+      84%, 90% { transform: translate(1130px, 284px); }
+      100% { transform: translate(1620px, 284px); }
+    }
     @keyframes santa-fly {
       0% { transform: translate(0, 16px) rotate(-4deg); }
       25% { transform: translate(calc(25vw + 90px), -20px) rotate(-2deg); }
@@ -184,6 +196,8 @@
       .js .reveal { opacity: 1; transform: none; }
       .js .illustration .pop { transform: none; }
       .santa-sleigh { left: auto; right: 12%; }
+      .secret-turn .santa-sleigh { visibility: visible; }
+      .secret-ninja { display: none; }
     }
     @media print {
       .snow, .progress, .confetti, .journey-link { display: none; }
@@ -298,6 +312,18 @@
             <use href="#pine" x="1370" y="98" width="76" height="140"/>
           </g>
           <path d="M0 241Q230 168 470 238T940 233 1440 212V390H0Z" fill="var(--cp-bg-elevated)"/>
+          <g class="secret-ninja" aria-hidden="true">
+            <text y="-26" text-anchor="middle" fill="var(--cp-text)" font-size="24" font-weight="600">Secret Santa Will</text>
+            <g fill="#171717" stroke="#171717" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m-9 13-9 11-10-4m36-7 12 9 10-7m-31 16-14 13h-10m29-13 12 13h10" fill="none" stroke-width="8"/>
+              <path d="M-9 12Q0 7 9 12l4 20h-26Z" stroke-width="2"/>
+              <circle r="14" stroke-width="2"/>
+              <path d="m-12-3-18-6 7 11 12 3" stroke-width="2"/>
+            </g>
+            <rect x="-10" y="-5" width="21" height="8" rx="3" fill="#edc6a5"/>
+            <g fill="#171717"><circle cx="-4" cy="-1" r="1.5"/><circle cx="5" cy="-1" r="1.5"/></g>
+            <path d="M-11 24h23" stroke="#555" stroke-width="4"/>
+          </g>
           <use href="#cottage" x="48" y="124" width="195" height="207"/>
           <use href="#cottage" x="240" y="163" width="135" height="144"/>
           <use href="#cottage" x="1045" y="147" width="172" height="183"/>
@@ -457,6 +483,11 @@
     };
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const santa = document.querySelector(".santa-sleigh");
+    santa.addEventListener("animationiteration", event => {
+      if (event.animationName !== "santa-fly") return;
+      document.querySelector(".hero").classList.toggle("secret-turn");
+    });
     const giftButton = document.getElementById("open-gift");
     const giftDialog = document.getElementById("gift-dialog");
     document.getElementById("letter-recipient").textContent = GIFT.recipient;
