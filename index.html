@@ -118,6 +118,13 @@
     .tree-gift-first { animation-name: tree-first-gift; }
     .tree-gift-second { animation-name: tree-second-gift; }
     .tree-art.is-delivering .tree-move { animation-play-state: running; }
+    .stable-ninja-peek { transform: translateY(44px); visibility: hidden; }
+    .js .stable-ninja-peek { animation: stable-peek 8s ease-in-out infinite paused; }
+    .stable-art.is-peeking .stable-ninja-peek { animation-play-state: running; }
+    @keyframes stable-peek {
+      0%, 20%, 80%, 100% { transform: translateY(44px); visibility: hidden; }
+      38%, 62% { transform: translateY(0); visibility: visible; }
+    }
     @keyframes tree-santa-deliver {
       0%, 8% { transform: translateX(-160px); opacity: 1; }
       20%, 30% { transform: translateX(0); opacity: 1; }
@@ -495,7 +502,7 @@
       </section>
       <section class="scene" aria-labelledby="wish-title">
         <div class="illustration reveal">
-          <svg class="scene-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus resting in a straw-filled manger, with Secret Santa Will's ninja eyes peeking above the stable roof">
+          <svg class="scene-art stable-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus resting in a straw-filled manger, with Secret Santa Will's ninja eyes peeking above the stable roof, then ducking out of sight">
             <defs>
               <clipPath id="stable-ninja-cover"><path d="M200 40h60v87l-60-44Z"/></clipPath>
             </defs>
@@ -504,9 +511,11 @@
               <circle cx="180" cy="193" r="67" fill="var(--cp-warning)" opacity=".1"/>
               <path d="M83 146v141m194-141v141" stroke="var(--cp-text-soft)" stroke-width="12" stroke-linecap="round"/>
               <g class="stable-ninja" clip-path="url(#stable-ninja-cover)">
-                <circle cx="228" cy="90" r="16" fill="#171717"/>
-                <rect x="216" y="84" width="24" height="9" rx="3" fill="#edc6a5"/>
-                <g fill="#171717"><circle cx="223" cy="88" r="1.8"/><circle cx="234" cy="88" r="1.8"/></g>
+                <g class="stable-ninja-peek">
+                  <circle cx="228" cy="90" r="16" fill="#171717"/>
+                  <rect x="216" y="84" width="24" height="9" rx="3" fill="#edc6a5"/>
+                  <g fill="#171717"><circle cx="223" cy="88" r="1.8"/><circle cx="234" cy="88" r="1.8"/></g>
+                </g>
               </g>
               <path d="m61 155 119-86 119 86" fill="none" stroke="var(--cp-text-soft)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M107 216q73-27 146 0" fill="none" stroke="var(--cp-warning)" stroke-width="9" stroke-linecap="round"/>
@@ -623,6 +632,12 @@
         });
       }, { threshold: 0.35 });
       treeObserver.observe(document.querySelector(".tree-art"));
+      const stableObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle("is-peeking", entry.intersectionRatio >= 0.35);
+        });
+      }, { threshold: 0.35 });
+      stableObserver.observe(document.querySelector(".stable-art"));
     }
 
     const snow = document.querySelector(".snow");
