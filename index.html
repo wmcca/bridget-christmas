@@ -51,10 +51,10 @@
     .hero { min-height: clamp(680px, 65vw, 820px); padding: 64px 24px clamp(240px, 27vw, 340px); margin: auto; text-align: center; position: relative; isolation: isolate; background: color-mix(in srgb, var(--cp-success) 22%, var(--cp-text) 78%); color: var(--cp-surface); }
     .hero-copy { position: relative; z-index: 2; }
     .santa-flight { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-    .santa-sleigh { position: absolute; top: 56%; left: -190px; width: 90px; height: 45px; overflow: visible; animation: santa-fly 24s linear infinite; animation-delay: -6s; }
+    .santa-sleigh { position: absolute; top: 56%; left: -190px; width: 90px; height: 45px; overflow: visible; animation: santa-fly 12s linear infinite; animation-delay: -3s; }
     .secret-turn .santa-sleigh { visibility: hidden; }
-    .secret-ninja { visibility: hidden; animation: ninja-sneak 24s linear infinite; animation-delay: -6s; }
-    .ninja-body { transform-origin: 0 15px; animation: ninja-flip 24s linear infinite; animation-delay: -6s; }
+    .secret-ninja { visibility: hidden; animation: ninja-sneak 12s linear infinite; animation-delay: -3s; }
+    .ninja-body { transform-origin: 0 15px; animation: ninja-flip 12s linear infinite; animation-delay: -3s; }
     .secret-turn .secret-ninja { visibility: visible; }
     @keyframes ninja-sneak {
       0% { transform: translate(-180px, 284px); }
@@ -405,16 +405,19 @@
               <g class="elf-feet" fill="var(--cp-accent-hover)">
                 <path d="m57 275-3 17H41q-6-2-2-7l10-4 1-10Zm19-3 9 10 12 3q5 7-3 8H80l-12-15Z"/>
               </g>
-              <path d="m55 239-7 36h36l-9-36Z" fill="#1e5d35"/>
-              <path d="m52 246-12 15 13 7m22-22 13-16 10 1" fill="none" stroke="#1e5d35" stroke-width="9" stroke-linecap="round"/>
+              <path d="m55 239-7 36h36l-9-36Z" fill="#123d25"/>
+              <path d="m52 246-12 15 13 7m22-22 13-16 10 1" fill="none" stroke="#123d25" stroke-width="9" stroke-linecap="round"/>
               <path d="m52 266 5 1m40-36 4 1" stroke="#edc6a5" stroke-width="6" stroke-linecap="round"/>
               <path d="m52 222-11-7 4 15m30-8 12-7-5 15" fill="#edc6a5"/>
               <circle cx="64" cy="228" r="15" fill="#edc6a5"/>
               <path d="M48 220q5-35 33-27l-10 9 8 19Z" fill="#1e5d35"/>
               <path d="M49 220h29" stroke="var(--cp-accent)" stroke-width="6" stroke-linecap="round"/>
               <circle cx="81" cy="193" r="4" fill="var(--cp-warning)"/>
-              <g fill="var(--cp-text)"><circle cx="63" cy="227" r="1.5"/><circle cx="73" cy="227" r="1.5"/></g>
-              <path d="m65 235 7-1" stroke="var(--cp-accent-hover)" stroke-width="2" stroke-linecap="round"/>
+              <path d="m58 222 7 3m5 0 7-4" fill="none" stroke="var(--cp-text)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M58 226h8l-1 4h-5Zm12 0h8l-2 4h-5Z" fill="var(--cp-surface)"/>
+              <path d="M63 226v3m10-3v3" stroke="var(--cp-text)" stroke-width="2"/>
+              <path d="M60 234q8 6 16-2l-3 7q-8 4-13-5Z" fill="var(--cp-text)"/>
+              <path d="m63 235 10-1" stroke="var(--cp-surface)" stroke-width="2" stroke-linecap="round"/>
               <path d="M51 265h29" stroke="var(--cp-text)" stroke-width="5"/>
               <path d="M64 262h7v7h-7Z" fill="var(--cp-warning)"/>
             </g>
