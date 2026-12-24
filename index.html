@@ -120,6 +120,29 @@
     .stable-ninja-peek { transform: translateY(44px); visibility: hidden; }
     .js .stable-ninja-peek { animation: stable-peek 8s ease-in-out infinite paused; }
     .stable-art.is-peeking .stable-ninja-peek { animation-play-state: running; }
+    .baby-open-eye, .baby-frown { visibility: hidden; }
+    .js .baby-reaction { animation-duration: 8s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-play-state: paused; }
+    .baby-sleep-eye { animation-name: baby-close-eye; }
+    .baby-open-eye { animation-name: baby-look; }
+    .baby-smile { animation-name: baby-stop-smiling; }
+    .baby-frown { animation-name: baby-frown; }
+    .stable-art.is-peeking .baby-reaction { animation-play-state: running; }
+    @keyframes baby-close-eye {
+      0%, 70%, 100% { visibility: visible; }
+      32% { visibility: hidden; }
+    }
+    @keyframes baby-look {
+      0%, 70%, 100% { visibility: hidden; }
+      32% { visibility: visible; }
+    }
+    @keyframes baby-stop-smiling {
+      0%, 68%, 100% { visibility: visible; }
+      42% { visibility: hidden; }
+    }
+    @keyframes baby-frown {
+      0%, 68%, 100% { visibility: hidden; }
+      42% { visibility: visible; }
+    }
     @keyframes stable-peek {
       0%, 20%, 80%, 100% { transform: translateY(44px); visibility: hidden; }
       38%, 62% { transform: translateY(0); visibility: visible; }
@@ -499,7 +522,7 @@
       </section>
       <section class="scene" aria-labelledby="wish-title">
         <div class="illustration reveal">
-          <svg class="scene-art stable-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus resting in a straw-filled manger, with Secret Santa Will's ninja eyes peeking above the stable roof, then ducking out of sight">
+          <svg class="scene-art stable-art" viewBox="0 0 360 360" role="img" aria-label="Baby Jesus opens one eye toward Secret Santa Will peeking above the stable roof, briefly frowns, then returns to happy sleep as the ninja ducks away">
             <defs>
               <clipPath id="stable-ninja-cover"><path d="M200 40h60v87l-60-44Z"/></clipPath>
             </defs>
@@ -521,7 +544,16 @@
               <ellipse cx="190" cy="203" rx="45" ry="25" transform="rotate(12 190 203)" fill="var(--cp-surface)" stroke="var(--cp-border)" stroke-width="2"/>
               <path d="m176 182 27 42m-37-23 42-9" fill="none" stroke="var(--cp-border)" stroke-width="2"/>
               <circle cx="153" cy="180" r="19" fill="var(--cp-bg)" stroke="var(--cp-border)" stroke-width="1.5"/>
-              <path d="M142 179q4 4 8 0m7 0q4 4 8 0m-16 9q4 3 8 0" fill="none" stroke="var(--cp-text-soft)" stroke-width="1.5" stroke-linecap="round"/>
+              <g fill="none" stroke="var(--cp-text-soft)" stroke-width="1.5" stroke-linecap="round">
+                <path d="M142 179q4 4 8 0"/>
+                <path class="baby-sleep-eye baby-reaction" d="M157 179q4 4 8 0"/>
+                <path class="baby-smile baby-reaction" d="M149 188q4 3 8 0"/>
+                <path class="baby-frown baby-reaction" d="M149 190q4-5 8 0"/>
+              </g>
+              <g class="baby-open-eye baby-reaction">
+                <ellipse cx="161" cy="179" rx="4.5" ry="3.5" fill="var(--cp-surface)" stroke="var(--cp-text-soft)" stroke-width="1"/>
+                <circle cx="163" cy="177.5" r="1.7" fill="var(--cp-text)"/>
+              </g>
               <path d="m136 256-19 39m107-39 19 39" stroke="var(--cp-text-soft)" stroke-width="10" stroke-linecap="round"/>
               <path d="m107 220 21 43h104l21-43Z" fill="var(--cp-accent)"/>
               <path d="m136 230 9 23m29-23v23m30-23-8 23m29-23-9 23" stroke="var(--cp-bg)" stroke-width="2" opacity=".45"/>
